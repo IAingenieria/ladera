@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MrRuta · Presentación para Ladera Quality Meats</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --b900:#020B18;--b800:#071A33;--b700:#0A2748;--b600:#0D3B6E;--b500:#1A56A0;--b400:#2B78C8;
+  --acc:#F5C00D;--g:#22C55E;--g2:#16A34A;--meat:#B23A38;--cold:#38BDF8;
+  --slate:#9FB3CC;--slate2:#C8D6E8;--line:rgba(255,255,255,.09);
+  --font:'DM Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--b900);color:#fff;overflow-x:hidden}
+.scroller{height:100vh;overflow-y:auto;scroll-snap-type:y proximity}
+section{min-height:100vh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:88px 6vw 60px}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+/* topbar */
+.top{position:fixed;top:0;left:0;right:0;height:60px;z-index:50;display:flex;align-items:center;gap:16px;padding:0 6vw;
+  background:rgba(2,11,24,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-ic{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#1D4ED8,var(--b400));display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-tx{font-weight:800;font-size:17px}.logo-tx span{color:var(--acc)}
+.top-cli{margin-left:auto;font-size:12px;color:var(--slate);text-align:right}
+.top-cli b{color:#fff;display:block;font-size:13px}
+/* nav dots */
+.dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+.dots a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22);transition:.2s;display:block}
+.dots a.on{background:var(--acc);transform:scale(1.3)}
+/* kicker/title */
+.kick{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(30px,5vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:clamp(24px,3.4vw,38px);font-weight:800;letter-spacing:-.4px;line-height:1.12}
+.lead{color:var(--slate);font-size:clamp(15px,1.6vw,18px);margin-top:16px;max-width:720px;line-height:1.5}
+/* animación de entrada por CSS: SIEMPRE termina visible (a prueba de fallos) */
+.reveal{animation:rise .7s both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.13s}.d3{animation-delay:.21s}.d4{animation-delay:.29s}.d5{animation-delay:.37s}.d6{animation-delay:.45s}
+/* hero */
+.hero{background:radial-gradient(1100px 500px at 80% -10%,rgba(43,120,200,.35),transparent)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}
+.chip{font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--b800);border:1px solid var(--b600);color:var(--slate2)}
+.hero-ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:13px;border:none;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn.acc{background:var(--acc);color:#3A2E00;box-shadow:0 8px 24px rgba(245,192,13,.3)}
+.btn.acc:hover{box-shadow:0 10px 30px rgba(245,192,13,.45)}
+.btn.gho{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.btn.gho:hover{background:rgba(255,255,255,.14)}
+/* entendemos */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--b800);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.card h3{font-size:17px;font-weight:800}.card p{color:var(--slate);font-size:13.5px;margin-top:7px;line-height:1.5}
+/* pain menu */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+@media(max-width:820px){.pains{grid-template-columns:1fr}}
+.pain{background:var(--b800);border:1px solid var(--line);border-radius:14px;padding:18px;transition:.2s;cursor:default}
+.pain:hover{border-color:var(--meat);transform:translateY(-3px);background:#0d1526}
+.pain .q{font-weight:800;font-size:14.5px;display:flex;gap:9px;align-items:flex-start}
+.pain .q::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--meat);margin-top:6px;flex-shrink:0}
+.pain .d{color:var(--slate);font-size:12.5px;margin-top:8px;line-height:1.45;padding-left:18px}
+/* DEMOS (vínculos) */
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:1000px){.demos{grid-template-columns:1fr}}
+.demo{background:linear-gradient(180deg,#0b1526,#081120);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.demo:hover{border-color:var(--b400);box-shadow:0 20px 50px rgba(0,0,0,.4);transform:translateY(-4px)}
+.demo-head{padding:18px 20px 12px}
+.demo-num{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--acc)}
+.demo-head h3{font-size:19px;font-weight:800;margin-top:4px}
+.preview{position:relative;height:230px;margin:6px 14px;border-radius:12px;overflow:hidden;background:#04101f;border:1px solid var(--line)}
+.preview iframe{border:0;position:absolute;top:0;left:0;transform-origin:top left}
+.preview .glass{position:absolute;inset:0;cursor:pointer;background:linear-gradient(180deg,transparent 60%,rgba(2,11,24,.75));display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;opacity:0;transition:.2s}
+.preview:hover .glass{opacity:1}
+.preview .glass span{background:var(--acc);color:#3A2E00;font-weight:800;font-size:12.5px;padding:8px 16px;border-radius:999px}
+.fab{padding:4px 20px 8px}
+.fab .row{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.fab .row:last-child{border-bottom:none}
+.tag{font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;flex-shrink:0;margin-top:1px;width:74px;text-align:center}
+.tag.c{background:rgba(245,192,13,.16);color:var(--acc)}
+.tag.v{background:rgba(43,120,200,.2);color:#7fb4ec}
+.tag.b{background:rgba(34,197,94,.16);color:#6ee7a0}
+.fab .tx{font-size:12.5px;color:var(--slate2);line-height:1.4}
+.demo-cta{margin:6px 20px 20px}
+.demo-cta a{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;padding:12px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;transition:.15s}
+.demo-cta a:hover{background:var(--acc);color:#3A2E00;border-color:var(--acc)}
+/* features FAB */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:1000px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--b800);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.2s}
+.feat:hover{transform:translateY(-3px);border-color:var(--b500)}
+.feat h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;gap:9px;align-items:center}
+.feat h3 .fi{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.feat .row{display:flex;gap:9px;padding:6px 0;align-items:flex-start}
+.feat .tx{font-size:12.5px;color:var(--slate);line-height:1.4}
+/* en linea */
+.online{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;
+  background:linear-gradient(135deg,rgba(245,192,13,.09),rgba(43,120,200,.07));border:1px solid var(--line);border-radius:22px;padding:34px;margin-top:34px}
+@media(max-width:900px){.online{grid-template-columns:1fr}}
+.online-fab{background:var(--b800);border:1px solid var(--line);border-radius:16px;padding:20px}
+.online-fab .row{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.online-fab .row:last-child{border-bottom:none}
+.online-fab .tx{font-size:13px;color:var(--slate2);line-height:1.45}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);margin-right:7px;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+/* refs */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:820px){.refs{grid-template-columns:1fr}}
+.ref{background:var(--b800);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.ref .bar{position:absolute;top:0;left:0;right:0;height:6px}
+.ref h3{font-size:20px;font-weight:800;margin-top:6px}
+.ref .giro{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.ref p{color:var(--slate);font-size:13px;margin-top:12px;line-height:1.5}
+/* cierre */
+.cta-final{text-align:center}
+.cta-final .big{font-size:clamp(28px,4.2vw,46px);font-weight:800;letter-spacing:-.5px}
+.cta-final .big em{font-style:normal;color:var(--acc)}
+.foot{margin-top:30px;color:var(--slate);font-size:13px}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--slate);background:var(--b800);border:1px solid var(--line);padding:7px 14px;border-radius:999px;z-index:40;opacity:.85}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><div class="logo-ic">🚛</div><div class="logo-tx">Mr<span>Ruta</span></div></div>
+  <div class="top-cli"><b>Ladera Quality Meats</b>Propuesta · Goodman Tech</div>
+</div>
+<div class="dots" id="dots"></div>
+<div class="hint" id="hint">Usa la rueda del mouse o las flechas ↓ para avanzar</div>
+
+<div class="scroller" id="scroller">
+
+<!-- 1 HERO -->
+<section class="hero" data-dot="Inicio">
+  <div class="wrap">
+    <div class="kick reveal">Propuesta para Ladera Quality Meats</div>
+    <h1 class="reveal d1">Protegemos tu producto,<br><em>tu operación y tu cliente.</em></h1>
+    <p class="lead reveal d2">La plataforma que le da control total a los distribuidores de alimentos que entregan con su propia flota — desde que sale la mercancía hasta la firma del cliente. Y hoy te la vamos a mostrar funcionando, en vivo.</p>
+    <div class="chips reveal d3">
+      <div class="chip">Cadena de frío con evidencia</div>
+      <div class="chip">Cero merma por caducidad</div>
+      <div class="chip">Cada entrega comprobada</div>
+      <div class="chip">Tu cliente siempre informado</div>
+      <div class="chip"><span class="live-dot"></span>En línea, en la nube · 24/7</div>
+    </div>
+    <div class="hero-ctas reveal d4">
+      <a class="btn acc" href="#demos">Ver las herramientas en vivo →</a>
+      <a class="btn gho" href="#pains">¿Esto te suena?</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ENTENDEMOS -->
+<section data-dot="Tu negocio">
+  <div class="wrap">
+    <div class="kick reveal">Sabemos a lo que te dedicas</div>
+    <h2 class="reveal d1">Distribuir proteína no es distribuir cualquier cosa</h2>
+    <p class="lead reveal d2">Tu producto es delicado, caro y con el reloj corriendo. Cuatro realidades que definen tu día:</p>
+    <div class="grid2">
+      <div class="card reveal d1"><div class="ic" style="background:rgba(56,189,248,.16)">❄️</div><h3>Cadena de frío</h3><p>Si la temperatura falla en el trayecto, el producto se pierde — y el riesgo sanitario es tuyo. Hoy casi nadie lo comprueba.</p></div>
+      <div class="card reveal d2"><div class="ic" style="background:rgba(178,58,56,.18)">⏱️</div><h3>El reloj de la caducidad</h3><p>La proteína no perdona como un congelado seco. Cada caja que se vence en cámara es dinero directo a la basura.</p></div>
+      <div class="card reveal d3"><div class="ic" style="background:rgba(43,120,200,.2)">⚖️</div><h3>Corte y peso exactos</h3><p>Un corte equivocado o un peso mal surtido y el chef te lo regresa. Pierdes la venta y su confianza.</p></div>
+      <div class="card reveal d4"><div class="ic" style="background:rgba(34,197,94,.16)">🤝</div><h3>Cuentas exigentes</h3><p>Restaurantes, carnicerías y hoteles esperan puntualidad y quieren saber cuándo llegas. El servicio pesa tanto como el producto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PAINS -->
+<section id="pains" data-dot="El dolor">
+  <div class="wrap">
+    <div class="kick reveal">Hablemos claro</div>
+    <h2 class="reveal d1">¿Cuál de estas te quita el sueño?</h2>
+    <p class="lead reveal d2">Le pasa a casi todos los distribuidores de alimentos. Dinos cuál es la tuya y te enseñamos, ahora mismo, cómo la resolvemos.</p>
+    <div class="pains">
+      <div class="pain reveal d1"><div class="q">"Se me vence producto en cámara"</div><div class="d">No hay control de qué sale primero. Lo que caduca, lo pagas tú.</div></div>
+      <div class="pain reveal d2"><div class="q">"No sé si la carne llegó fría"</div><div class="d">La cadena de frío se rompe en el camión y nadie lo comprueba.</div></div>
+      <div class="pain reveal d3"><div class="q">"Mis pedidos salen mal surtidos"</div><div class="d">Corte o peso equivocado, devoluciones, clientes molestos.</div></div>
+      <div class="pain reveal d4"><div class="q">"No sé dónde están mis camiones"</div><div class="d">Te enteras de todo al día siguiente, cuando ya no puedes actuar.</div></div>
+      <div class="pain reveal d5"><div class="q">"Me cuesta cobrarle a mis clientes"</div><div class="d">Ventas a crédito sin control claro de quién debe y cuánto.</div></div>
+      <div class="pain reveal d6"><div class="q">"Crezco pero no controlo"</div><div class="d">Más clientes y camiones, pero la operación sigue en papel y memoria.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 DEMOS EN VIVO -->
+<section id="demos" data-dot="En vivo">
+  <div class="wrap">
+    <div class="kick reveal">Míralo funcionando — toca para abrir</div>
+    <h2 class="reveal d1">No es una promesa. Es lo que ya opera hoy.</h2>
+    <p class="lead reveal d2">Tres herramientas reales, funcionando. Ábrelas y navégalas frente a Ladera.</p>
+    <div class="demos">
+
+      <div class="demo reveal d1">
+        <div class="demo-head"><div class="demo-num">VÍNCULO 1</div><h3>La app de tu vendedor</h3></div>
+        <div class="preview" data-src="app_campo.html" data-w="420" data-h="820" data-scale="0.55" onclick="abrir('app_campo.html')">
+          <div class="glass"><span>Abrir en vivo ↗</span></div>
+        </div>
+        <div class="fab">
+          <div class="row"><span class="tag c">CARACT.</span><span class="tx">Propone qué llevarle a cada cliente según lo que suele comprar.</span></div>
+          <div class="row"><span class="tag v">VENTAJA</span><span class="tx">Tu vendedor llega con una propuesta lista, no improvisando.</span></div>
+          <div class="row"><span class="tag b">BENEFICIO</span><span class="tx">Vendes más en cada visita, sin depender de la memoria de nadie.</span></div>
+        </div>
+        <div class="demo-cta"><a href="app_campo.html" target="_blank">Abrir la app de campo →</a></div>
+      </div>
+
+      <div class="demo reveal d2">
+        <div class="demo-head"><div class="demo-num">VÍNCULO 2</div><h3>Tu centro de control</h3></div>
+        <div class="preview" data-src="centro_control.html" data-w="1400" data-h="900" data-scale="0.30" onclick="abrir('centro_control.html')">
+          <div class="glass"><span>Abrir en vivo ↗</span></div>
+        </div>
+        <div class="fab">
+          <div class="row"><span class="tag c">CARACT.</span><span class="tx">Tus pedidos, inventario, merma y cada camión, al momento.</span></div>
+          <div class="row"><span class="tag v">VENTAJA</span><span class="tx">Ves toda tu operación sin esperar al reporte del día siguiente.</span></div>
+          <div class="row"><span class="tag b">BENEFICIO</span><span class="tx">Corriges a tiempo y dejas de perder producto y ventas.</span></div>
+        </div>
+        <div class="demo-cta"><a href="centro_control.html" target="_blank">Abrir el centro de control →</a></div>
+      </div>
+
+      <div class="demo reveal d3">
+        <div class="demo-head"><div class="demo-num">VÍNCULO 3</div><h3>Rutas al kilómetro justo</h3></div>
+        <div class="preview" data-src="rutas.html" data-w="1400" data-h="900" data-scale="0.30" onclick="abrir('rutas.html')">
+          <div class="glass"><span>Abrir en vivo ↗</span></div>
+        </div>
+        <div class="fab">
+          <div class="row"><span class="tag c">CARACT.</span><span class="tx">Arma la ruta más corta de tu bodega a tus clientes y de regreso.</span></div>
+          <div class="row"><span class="tag v">VENTAJA</span><span class="tx">Menos kilómetros y menos horas por las mismas entregas.</span></div>
+          <div class="row"><span class="tag b">BENEFICIO</span><span class="tx">Ahorras diesel, la carne pasa menos tiempo en el camión y entregas más.</span></div>
+        </div>
+        <div class="demo-cta"><a href="rutas.html" target="_blank">Abrir el mapa de rutas →</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4B EN LINEA / NUBE -->
+<section id="enlinea" data-dot="En línea">
+  <div class="wrap">
+    <div class="kick reveal">No es un demo en una laptop</div>
+    <h2 class="reveal d1">Está <em>en línea, en la nube</em>, operando 24/7</h2>
+    <div class="online">
+      <div>
+        <p class="lead reveal d2" style="margin-top:0">Lo que acabas de ver no vive en una computadora de la oficina: está desplegado en línea, funcionando ahora mismo y accesible desde cualquier teléfono o computadora, en cualquier lugar.</p>
+        <div class="chips reveal d3" style="margin-top:22px">
+          <div class="chip">Acceso desde cualquier dispositivo</div>
+          <div class="chip">Respaldo automático</div>
+          <div class="chip">Siempre actualizado</div>
+          <div class="chip">Sin instalar nada</div>
+        </div>
+        <div class="hero-ctas reveal d4">
+          <a class="btn acc" href="https://zaz-almacen-v2.shy-block-053a.workers.dev" target="_blank"><span class="live-dot" style="background:#3A2E00;box-shadow:none;animation:none"></span>Ver una plataforma en línea, ahora mismo →</a>
+        </div>
+      </div>
+      <div class="online-fab reveal d3">
+        <div class="row"><span class="tag c">CARACT.</span><span class="tx">Toda la plataforma vive en la nube, en línea — no en un equipo local.</span></div>
+        <div class="row"><span class="tag v">VENTAJA</span><span class="tx">Tú y tu equipo entran desde donde estén, a cualquier hora, con respaldo automático.</span></div>
+        <div class="row"><span class="tag b">BENEFICIO</span><span class="tx">Tu operación nunca se detiene, no se pierde nada y siempre está al día.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 MAS FEATURES (FAB) -->
+<section data-dot="Más">
+  <div class="wrap">
+    <div class="kick reveal">Y además, en cada entrega</div>
+    <h2 class="reveal d1">Lo que blinda tu producto y tu reputación</h2>
+    <div class="feats">
+      <div class="feat reveal d1">
+        <h3><span class="fi" style="background:rgba(56,189,248,.16)">🌡️</span>Evidencia y cadena de frío</h3>
+        <div class="row"><span class="tag c">CARACT.</span><span class="tx">Foto, temperatura y firma en cada entrega, con ubicación y hora.</span></div>
+        <div class="row"><span class="tag v">VENTAJA</span><span class="tx">Tienes la prueba de que la carne llegó fría, completa y a tiempo.</span></div>
+        <div class="row"><span class="tag b">BENEFICIO</span><span class="tx">Te blindas contra reclamos falsos y contra un problema sanitario.</span></div>
+      </div>
+      <div class="feat reveal d2">
+        <h3><span class="fi" style="background:rgba(245,192,13,.16)">📶</span>Funciona sin señal</h3>
+        <div class="row"><span class="tag c">CARACT.</span><span class="tx">Guarda todo en el teléfono y sincroniza solo al recuperar internet.</span></div>
+        <div class="row"><span class="tag v">VENTAJA</span><span class="tx">Tu operación no se detiene en zonas sin cobertura.</span></div>
+        <div class="row"><span class="tag b">BENEFICIO</span><span class="tx">Cero pedidos perdidos, cero pretextos.</span></div>
+      </div>
+      <div class="feat reveal d3">
+        <h3><span class="fi" style="background:rgba(34,197,94,.16)">💬</span>Tu cliente informado</h3>
+        <div class="row"><span class="tag c">CARACT.</span><span class="tx">Avisos automáticos al cliente en cada etapa, con tu nombre.</span></div>
+        <div class="row"><span class="tag v">VENTAJA</span><span class="tx">Sabe cuándo llegas sin tener que llamar a tu oficina.</span></div>
+        <div class="row"><span class="tag b">BENEFICIO</span><span class="tx">Mejor servicio, menos llamadas y más recompra.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 REFERENCIAS -->
+<section data-dot="Ya opera">
+  <div class="wrap">
+    <div class="kick reveal">No es un solo caso de suerte</div>
+    <h2 class="reveal d1">Empresas de tu mismo mundo ya confían en nosotros</h2>
+    <div class="refs">
+      <div class="ref reveal d1"><div class="bar" style="background:var(--meat)"></div><h3>MACSA</h3><div class="giro" style="color:var(--meat)">Congelados y alimentos</div><p>Una distribuidora que mueve millones al mes con su flota, cientos de clientes y sus unidades monitoreadas. Toda su operación corre sobre nuestra plataforma, hoy.</p></div>
+      <div class="ref reveal d2"><div class="bar" style="background:var(--cold)"></div><h3>Vitere</h3><div class="giro" style="color:var(--cold)">Lácteos (línea Danone)</div><p>Distribuidor de producto refrigerado que probó la plataforma en calle con datos reales: territorio, rutas y clientes, funcionando en campo.</p></div>
+      <div class="ref reveal d3"><div class="bar" style="background:var(--acc)"></div><h3>Tostisanas</h3><div class="giro" style="color:var(--acc)">Botanas y tortillas</div><p>Fuerza de ventas en campo con pedido sugerido, control de caducidad y tablero del almacén sincronizado en tiempo real.</p></div>
+    </div>
+    <p class="lead reveal d4" style="text-align:center;margin-left:auto;margin-right:auto">Botanas, cerámica, lácteos, congelados… y ahora, carne.</p>
+  </div>
+</section>
+
+<!-- 7 CIERRE -->
+<section data-dot="Demo">
+  <div class="wrap cta-final">
+    <div class="kick reveal" style="text-align:center">El siguiente paso</div>
+    <div class="big reveal d1">Déjanos montarlo con <em>la operación de Ladera</em></div>
+    <p class="lead reveal d2" style="margin:18px auto 0;text-align:center">Con tu información, te lo dejamos funcionando con tu marca, tus cortes y tus reglas. Tú te dedicas a vender carne; de que la tecnología funcione, nos encargamos nosotros.</p>
+    <div class="hero-ctas reveal d3" style="justify-content:center">
+      <a class="btn acc" href="#demos">Volver a mostrar las herramientas</a>
+      <a class="btn gho" href="#top">Reiniciar recorrido</a>
+    </div>
+    <div class="foot reveal d4">MrRuta · Goodman Tech · Monterrey, México &nbsp;·&nbsp; Gracias, Ladera Quality Meats.</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+// abrir demo en nueva pestaña
+function abrir(src){ window.open(src,'_blank'); }
+
+// cargar el preview (iframe escalado) de una tarjeta
+function cargarPreview(box){
+  if(box.dataset.loaded) return; box.dataset.loaded='1';
+  var w=+box.dataset.w, h=+box.dataset.h, s=+box.dataset.scale;
+  var f=document.createElement('iframe');
+  f.src=box.dataset.src; f.setAttribute('scrolling','no'); f.tabIndex=-1;
+  f.style.width=w+'px'; f.style.height=h+'px'; f.style.transform='scale('+s+')';
+  f.style.pointerEvents='none';
+  box.insertBefore(f, box.firstChild);
+}
+// carga diferida al acercarse...
+try{
+  var pv=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ cargarPreview(e.target); pv.unobserve(e.target); } });},{threshold:.02,rootMargin:'400px'});
+  document.querySelectorAll('.preview').forEach(function(el){pv.observe(el);});
+}catch(_){}
+// ...y red de seguridad: si algo no cargó en 1.4s, cárgalo de todas formas
+setTimeout(function(){ document.querySelectorAll('.preview').forEach(cargarPreview); },1400);
+
+// enlace profundo: si la URL trae #seccion, ir a ella al abrir
+window.addEventListener('load',function(){
+  var h=location.hash; if(h&&h.length>1){ var t=document.querySelector(h); if(t) setTimeout(function(){t.scrollIntoView();},120); }
+});
+
+// nav dots
+var scroller=document.getElementById('scroller');
+var secs=[].slice.call(document.querySelectorAll('section'));
+var dots=document.getElementById('dots');
+secs.forEach(function(s,i){ var a=document.createElement('a'); a.title=s.dataset.dot||('S'+i); a.href='#'; a.onclick=function(ev){ev.preventDefault();s.scrollIntoView({behavior:'smooth'});}; dots.appendChild(a); });
+var dotEls=[].slice.call(dots.children);
+var so=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var i=secs.indexOf(e.target); dotEls.forEach(function(d,j){d.classList.toggle('on',j===i);}); }});},{threshold:.5});
+secs.forEach(function(s){so.observe(s);});
+secs[0].id='top';
+
+// hint fade
+setTimeout(function(){var h=document.getElementById('hint'); if(h) h.style.opacity='0';},6000);
+
+// keyboard arrows
+var idx=0;
+function goTo(i){ i=Math.max(0,Math.min(secs.length-1,i)); idx=i; secs[i].scrollIntoView({behavior:'smooth'}); }
+scroller.addEventListener('scroll',function(){ var st=scroller.scrollTop, vh=window.innerHeight; idx=Math.round(st/vh); });
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();goTo(idx+1);}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();goTo(idx-1);}
+});
+</script>
+</body>
+</html>
